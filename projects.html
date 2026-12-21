@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Apex Construction | Building Dreams</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="./images/favicon.png">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="./responsive.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <!-- Leaflet Map CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- HEADER START -->
+
+    <header class="header">
+
+        <div class="header-container">
+
+            <!-- LOGO -->
+
+            <a href="#home" class="logo">
+                <img src="./images/logo.webp" alt="Apex Construction Logo">
+            </a>
+
+
+            <!-- NAVIGATION -->
+
+            <nav class="navbar" id="navbar">
+
+                <a href="./index.html">Home</a>
+
+                <a href="./about.html">About</a>
+
+                <a href="./services.html">Services</a>
+
+                <a href="#projects" class="active">Projects</a>
+
+                <a href="./Request a Quote.html">Request a Quote / Estimate</a>
+
+                <a href="./contact.html">Contact Us</a>
+
+            </nav>
+
+
+            <!-- HEADER ACTIONS -->
+
+            <div class="header-actions">
+
+                <!-- ADMIN BUTTON -->
+
+                <a href="admin.html" class="admin-btn" title="Admin Login" aria-label="Admin Login">
+
+                    <i class="fa-solid fa-lock"></i>
+
+                </a>
+
+
+                <!-- MOBILE MENU -->
+
+                <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">
+
+                    <i class="fa-solid fa-bars"></i>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =================================
+     PROJECTS SECTION
+================================= -->
+
+    <section class="projects-section" id="projects">
+
+        <!-- SECTION HEADER -->
+        <div class="section-header">
+
+            <div class="section-badge">
+                <span></span>
+                OUR PORTFOLIO
+                <span></span>
+            </div>
+
+            <h2>Featured Ongoing &amp; Completed Projects</h2>
+
+            <p>
+                Discover our diverse portfolio across residential,
+                commercial, industrial and structural construction projects.
+            </p>
+
+        </div>
+
+
+        <!-- FILTER BUTTONS -->
+        <div class="filter-tabs">
+
+            <button class="filter-btn active" data-filter="all">
+                All Projects
+            </button>
+
+            <button class="filter-btn" data-filter="completed">
+                Completed
+            </button>
+
+            <button class="filter-btn" data-filter="ongoing">
+                Ongoing
+            </button>
+
+            <button class="filter-btn" data-filter="commercial">
+                Commercial
+            </button>
+
+            <button class="filter-btn" data-filter="residential">
+                Residential
+            </button>
+
+        </div>
+
+        <!-- =================================
+     INTERACTIVE PROJECT MAP
+================================= -->
+
+        <section class="project-map-section">
+
+            <div class="map-section-heading">
+                <span>OUR PROJECT LOCATIONS</span>
+                <h2>Explore Our Projects Across Pakistan</h2>
+                <p>
+                    Discover our construction projects in different
+                    cities across Pakistan.
+                </p>
+            </div>
+
+            <div class="project-map-layout">
+
+                <!-- MAP -->
+                <div class="map-wrapper">
+
+                    <div class="map-top-label">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <div>
+                            <strong>12 Projects</strong>
+                            <span>Across Pakistan</span>
+                        </div>
+                    </div>
+
+                    <div id="projectMap"></div>
+
+                </div>
+
+                <!-- SELECTED PROJECT DETAILS -->
+                <div class="map-project-preview" id="mapProjectPreview">
+
+                    <div class="map-preview-image">
+                        <img src="./images/commerical.png" alt="Apex Corporate Headquarters" id="mapPreviewImage">
+
+                        <span id="mapPreviewStatus">Completed</span>
+                    </div>
+
+                    <div class="map-preview-content">
+
+                        <span class="preview-label">SELECTED PROJECT</span>
+
+                        <h3 id="mapPreviewTitle">
+                            Apex Corporate Headquarters
+                        </h3>
+
+                        <p class="preview-location">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span id="mapPreviewLocation">
+                                Bahawalpur, Pakistan
+                            </span>
+                        </p>
+
+                        <p id="mapPreviewDescription">
+                            A modern commercial building designed with
+                            contemporary architecture and functional spaces.
+                        </p>
+
+                        <div class="map-preview-footer">
+
+                            <span id="mapPreviewCategory">
+                                Commercial
+                            </span>
+
+                            <button type="button" id="mapViewDetails" class="map-view-btn">
+                                View Details
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROJECTS GRID -->
+        <div class="projects-grid">
+
+
+            <!-- PROJECT 01 -->
+            <article class="project-card" data-status="completed" data-category="commercial">
+
+                <div class="card-image-wrap">
+
+                    <img src="./images/commerical.png" alt="Apex Corporate Headquarters">
+
+
+
+                    <span class="badge-category">
+                        Commercial
+                    </span>
+
+                </div>
+
+                <div class="card-body">
+
+                    <h3>Apex Corporate Headquarters</h3>
+
+                    <div class="project-meta">
+
+                        <span class="meta-item">
+                            <i class="fa-solid fa-location-dot"></i>
+                            Bahawalpur, Pakistan
+                        </span>
+
+
+
+                    </div>
+
+                    <p class="project-desc">
+                        A modern commercial building designed with
+                        contemporary architecture, durable structural
+                        systems and functional office spaces.
+                    </p>
+
+                    <button class="project-link" data-project="villa">
+                        View Project Details
+                    </button>
+
+                </div>
+
+            </article>
+
+
+            <!-- PROJECT 02 -->
+            <article class="project-card" data-status="completed" data-category="residential">
+
+                <div class="card-image-wrap">
+
+                    <img src="./images/residental.png" alt="Oakwood Luxury Villa Estate">
+
+
+
+                    <span class="badge-category">
+                        Residential
+                    </span>
+
+                </div>
+
+                <div class="card-body">
+
+                    <h3>Oakwood Luxury Villa Estate</h3>
+
+                    <div class="project-meta">
+
+                        <span class="meta-item">
+                            <i class="fa-solid fa-location-dot"></i>
+                            Lahore, Pakistan
+                        </span>
+
+
+
+                    </div>
+
+                    <p class="project-desc">
+                        A thoughtfully designed luxury residence
+                        featuring modern architecture, comfortable
+                        living spaces and premium finishes.
+                    </p>
+                    <button class="project-link" data-project="horizon">
+                        View Project Details
+                    </button>
+
+                </div>
+
+            </article>
+
+
+            <!-- PROJECT 03 -->
+            <article class="project-card" data-status="ongoing" data-category="commercial">
+
+                <div class="card-image-wrap">
+
+                    <img src="./images/structural.png" alt="Horizon High-Rise Complex">
+
+
+
+                    <span class="badge-category">
+                        Commercial
+                    </span>
+
+                </div>
+
+                <div class="card-body">
+
+                    <h3>Horizon High-Rise Complex</h3>
+
+                    <div class="project-meta">
+
+                        <span class="meta-item">
+                            <i class="fa-solid fa-location-dot"></i>
+                            Islamabad, Pakistan
+                        </span>
+
+
+
+                    </div>
+
+                    <p class="project-desc">
+                        A modern multi-storey development focused
+                        on structural strength, innovative design
+                        and efficient commercial spaces.
+                    </p>
+
+                    <button class="project-link" data-project="apex">
+                        View Project Details
+                    </button>
+
+                </div>
+
+            </article>
+
+            <!-- PROJECT 04 - SHOPPING MALL -->
+            <article class="project-card" data-status="completed" data-category="commercial">
+
+                <div class="card-image-wrap">
+                    <img src="./images/project-5.png" alt="Grand Shopping Mall">
+
+                    <span class="badge-category">Commercial</span>
+                </div>
+
+                <div class="card-body">
+                    <h3>Grand Shopping Mall</h3>
+
+                    <div class="project-meta">
+                        <span class="meta-item">
+                            <i class="fa-solid fa-location-dot"></i>
+                            Karachi, Pakistan
+                        </span>
+                    </div>
+
+                    <p class="project-desc">
+                        A premium shopping destination featuring modern
+                        architecture, spacious retail spaces and elegant
+                        commercial facilities.
+                    </p>
+
+                    <button class="project-link" data-project="mall">
+                        View Project Details
+                    </button>
+                </div>
+            </article>
+
+
+            <!-- PROJECT 05 - APARTMENT COMPLEX -->
+            <article class="project-card" data-status="completed" data-category="residential">
+
+                <div class="card-image-wrap">
+                    <img src="./images/project-6.png" alt="Skyline Apartment Complex">
+
+                    <span class="badge-category">Residential</span>
+                </div>
+
+                <div class="card-body">
+                    <h3>Skyline Apartment Complex</h3>
+
+                    <div class="project-meta">
+                        <span class="meta-item">
+                            <i class="fa-solid fa-location-dot"></i>
+                            Lahore, Pakistan
+                        </span>
+                    </div>
+
+                    <p class="project-desc">
+                        A contemporary residential development offering
+                        modern apartments, elegant balconies and
+                        comfortable urban living.
+                    </p>
+
+                    <button class="project-link" data-project="skyline">
+                        View Project Details
+                    </button>
+                </div>
+            </article>
+
+
+            <!-- PROJECT 06 - INDUSTRIAL FACTORY -->
+            <article class="project-card" data-status="ongoing" data-category="industrial">
+
+                <div class="card-image-wrap">
+                    <img src="./images/project-7.png" alt="Prime Industrial Facility">
+
+                    <span class="badge-category">Industrial</span>
+                </div>
+
+                <div class="card-body">
+                    <h3>Prime Industrial Facility</h3>
+
+                    <div class="project-meta">
+                        <span class="meta-item">
+                            <i class="fa-solid fa-location-dot"></i>
+                            Faisalabad, Pakistan
+                        </span>
+                    </div>
+
+                    <p class="project-desc">
+                        A modern industrial facility designed with
+                        efficient production spaces and durable
+                        construction systems.
+                    </p>
+
+                    <button class="project-link" data-project="factory">
+                        View Project Details
+                    </button>
+                </div>
+            </article>
+
+
+            <!-- PROJECT 07 - HOSPITAL -->
+            <article class="project-card" data-status="completed" data-category="commercial">
+
+                <div class="card-image-wrap">
+                    <img src="./images/project-8.png" alt="CarePoint Medical Center">
+
+                    <span class="badge-category">Healthcare</span>
+                </div>
+
+                <div class="card-body">
+                    <h3>CarePoint Medical Center</h3>
+
+                    <div class="project-meta">
+                        <span class="meta-item">
+                            <i class="fa-solid fa-location-dot"></i>
+                            Islamabad, Pakistan
+                        </span>
+                    </div>
+
+                    <p class="project-desc">
+                        A contemporary healthcare building featuring
+                        carefully planned medical spaces and
+                        modern architectural design.
+                    </p>
+
+                    <button class="project-link" data-project="medical">
+                        View Project Details
+                    </button>
+                </div>
+            </article>
+
+
+            <!-- PROJECT 08 - EDUCATIONAL CAMPUS -->
+            <article class="project-card" data-status="completed" data-category="commercial">
+
+                <div class="card-image-wrap">
+                    <img src="./images/project-9.png" alt="Greenfield Educational Campus">
+
+                    <span class="badge-category">Institutional</span>
+                </div>
+
+                <div class="card-body">
+                    <h3>Greenfield Educational Campus</h3>
+
+                    <div class="project-meta">
+                        <span class="meta-item">
+                            <i class="fa-solid fa-location-dot"></i>
+                            Multan, Pakistan
+                        </span>
+                    </div>
+
+                    <p class="project-desc">
+                        A modern educational campus with spacious
+                        classrooms, contemporary facilities and
+                        a welcoming learning environment.
+                    </p>
+
+                    <button class="project-link" data-project="campus">
+                        View Project Details
+                    </button>
+                </div>
+            </article>
+
+
+            <!-- PROJECT 09 - HIGHWAY -->
+            <article class="project-card" data-status="ongoing" data-category="infrastructure">
+
+                <div class="card-image-wrap">
+                    <img src="./images/project-10.png" alt="National Highway Development">
+
+                    <span class="badge-category">Infrastructure</span>
+                </div>
+
+                <div class="card-body">
+                    <h3>National Highway Development</h3>
+
+                    <div class="project-meta">
+                        <span class="meta-item">
+                            <i class="fa-solid fa-location-dot"></i>
+                            Punjab, Pakistan
+                        </span>
+                    </div>
+
+                    <p class="project-desc">
+                        A large-scale infrastructure project focused
+                        on road development, improved connectivity
+                        and modern transportation facilities.
+                    </p>
+
+                    <button class="project-link" data-project="highway">
+                        View Project Details
+                    </button>
+                </div>
+            </article>
+
+
+            <!-- PROJECT 10 - HOTEL -->
+            <article class="project-card" data-status="completed" data-category="commercial">
+
+                <div class="card-image-wrap">
+                    <img src="./images/project-11.png" alt="Grand Palace Hotel">
+
+                    <span class="badge-category">Hospitality</span>
+                </div>
+
+                <div class="card-body">
+                    <h3>Grand Palace Hotel</h3>
+
+                    <div class="project-meta">
+                        <span class="meta-item">
+                            <i class="fa-solid fa-location-dot"></i>
+                            Murree, Pakistan
+                        </span>
+                    </div>
+
+                    <p class="project-desc">
+                        An elegant hospitality development combining
+                        modern architecture, premium guest facilities
+                        and sophisticated exterior design.
+                    </p>
+
+                    <button class="project-link" data-project="hotel">
+                        View Project Details
+                    </button>
+                </div>
+            </article>
+
+
+            <!-- PROJECT 11 - OFFICE TOWER -->
+            <article class="project-card" data-status="ongoing" data-category="commercial">
+
+                <div class="card-image-wrap">
+                    <img src="./images/project-12.png" alt="Vertex Business Tower">
+
+                    <span class="badge-category">Commercial</span>
+                </div>
+
+                <div class="card-body">
+                    <h3>Vertex Business Tower</h3>
+
+                    <div class="project-meta">
+                        <span class="meta-item">
+                            <i class="fa-solid fa-location-dot"></i>
+                            Karachi, Pakistan
+                        </span>
+                    </div>
+
+                    <p class="project-desc">
+                        A modern office tower featuring a striking
+                        glass facade, professional workspaces and
+                        contemporary commercial architecture.
+                    </p>
+
+                    <button class="project-link" data-project="vertex">
+                        View Project Details
+                    </button>
+                </div>
+            </article>
+
+
+            <!-- PROJECT 12 - RESIDENTIAL COMMUNITY -->
+            <article class="project-card" data-status="completed" data-category="residential">
+
+                <div class="card-image-wrap">
+                    <img src="./images/project-13.png" alt="Harmony Residential Community">
+
+                    <span class="badge-category">Residential</span>
+                </div>
+
+                <div class="card-body">
+                    <h3>Harmony Residential Community</h3>
+
+                    <div class="project-meta">
+                        <span class="meta-item">
+                            <i class="fa-solid fa-location-dot"></i>
+                            Bahawalpur, Pakistan
+                        </span>
+                    </div>
+
+                    <p class="project-desc">
+                        A thoughtfully planned residential community
+                        featuring modern homes, landscaped streets
+                        and comfortable neighbourhood spaces.
+                    </p>
+
+                    <button class="project-link" data-project="harmony">
+                        View Project Details
+                    </button>
+                </div>
+            </article>
+
+
+        </div>
+
+
+
+        </div>
+
+    </section>
+
+
+    <!-- PROJECT DETAILS POPUP -->
+
+    <div class="project-modal" id="projectModal">
+
+        <div class="modal-overlay"></div>
+
+        <div class="modal-content">
+
+            <button class="modal-close" id="closeProjectModal" aria-label="Close">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <!-- Project Image -->
+            <div class="modal-image">
+                <img src="./images/commerical.png" alt="Project Image" id="modalImage">
+
+                <span class="modal-status" id="modalStatus"></span>
+                <span class="modal-category" id="modalCategory"></span>
+            </div>
+
+            <!-- Project Title -->
+            <h2 id="modalTitle"></h2>
+
+            <!-- Basic Information -->
+            <div class="modal-meta">
+                <span>
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span id="modalLocation"></span>
+                </span>
+
+                <span>
+                    <i class="far fa-calendar-alt"></i>
+                    <span id="modalDate"></span>
+                </span>
+
+                <span>
+                    <i class="fas fa-award"></i>
+                    <span id="modalCertification"></span>
+                </span>
+            </div>
+
+            <!-- Project Information -->
+            <div class="modal-info-grid">
+
+                <div class="info-box">
+                    <span><i class="fas fa-building"></i> Client</span>
+                    <strong id="modalClient"></strong>
+                </div>
+
+                <div class="info-box">
+                    <span><i class="fas fa-ruler-combined"></i> Total Area</span>
+                    <strong id="modalArea"></strong>
+                </div>
+
+                <div class="info-box">
+                    <span><i class="far fa-clock"></i> Duration</span>
+                    <strong id="modalDuration"></strong>
+                </div>
+
+                <div class="info-box">
+                    <span><i class="fas fa-tag"></i> Category</span>
+                    <strong id="modalCategoryInfo"></strong>
+                </div>
+
+            </div>
+
+            <!-- Overview and Highlights -->
+            <div class="modal-details-grid">
+
+                <div class="modal-overview">
+                    <h3>Project Overview</h3>
+                    <span class="heading-line"></span>
+                    <p id="modalOverview"></p>
+                </div>
+
+                <div class="modal-highlights">
+                    <h3>Key Engineering Highlights</h3>
+                    <span class="heading-line"></span>
+                    <ul id="modalHighlights"></ul>
+                </div>
+
+            </div>
+
+            <!-- Footer -->
+            <div class="modal-footer">
+
+                <p>
+                    Project Value:
+                    <strong id="modalValue"></strong>
+                </p>
+
+                <div class="modal-actions">
+                    <button class="modal-close-btn" id="modalCloseBtn">
+                        Close Details
+                    </button>
+
+                    <a href="#contact" class="modal-contact-btn">
+                        Contact Us
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+
+    <footer class="footer" id="contact">
+
+        <div class="footer-container">
+
+            <!-- COMPANY INFO -->
+            <div class="footer-column footer-about">
+                <img src="./images/logo.webp" alt="Apex Construction Logo">
+
+                <p>
+                    Building strong foundations and creating lasting
+                    structures through quality construction and
+                    professional expertise.
+                </p>
+
+                <div class="footer-social">
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                </div>
+            </div>
+
+            <!-- QUICK LINKS -->
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#services">Our Services</a></li>
+                    <li><a href="#projects">Our Projects</a></li>
+                    <li><a href="quote.html">Request a Quote</a></li>
+                </ul>
+            </div>
+
+            <!-- OUR SERVICES -->
+            <div class="footer-column">
+                <h3>Our Services</h3>
+
+                <ul>
+                    <li><a href="#services">Residential Construction</a></li>
+                    <li><a href="#services">Commercial Construction</a></li>
+                    <li><a href="#services">Industrial Construction</a></li>
+                    <li><a href="#services">Renovation & Remodeling</a></li>
+                    <li><a href="#services">Project Management</a></li>
+                </ul>
+            </div>
+
+            <!-- CONTACT INFO -->
+            <div class="footer-column footer-contact">
+                <h3>Contact Us</h3>
+
+                <p>
+                    <i class="fa-solid fa-location-dot"></i>
+                    Bahawalpur, Pakistan
+                </p>
+
+                <p>
+                    <i class="fa-solid fa-phone"></i>
+                    +92 300 0000000
+                </p>
+
+                <p>
+                    <i class="fa-solid fa-envelope"></i>
+                    info@apexconstruction.com
+                </p>
+
+                <p>
+                    <i class="fa-solid fa-clock"></i>
+                    Monday - Saturday
+                </p>
+            </div>
+
+        </div>
+
+        <!-- FOOTER BOTTOM -->
+        <div class="footer-bottom">
+            <p>© 2026 Apex Construction. All Rights Reserved.</p>
+
+            <div>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms & Conditions</a>
+            </div>
+        </div>
+
+    </footer>
+
+
+    <!-- FIREBASE -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+
+    <!-- FIREBASE CONFIG -->
+    <script src="firebase-config.js"></script>
+
+    <!-- LEAFLET MAP JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- MAIN JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
